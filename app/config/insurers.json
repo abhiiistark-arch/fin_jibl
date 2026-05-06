@@ -1,0 +1,752 @@
+{
+  "insurers": {
+    "aditya_birla_health": {
+      "insurer_name": "Aditya Birla health",
+      "required_headers": [
+        "Policy Number",
+        "Endoresement",
+        "Master Holder Name",
+        "PRODUCT_CODE",
+        "PRODUCT_NAME",
+        "POLICY_ISSUE_DATE",
+        "POLICY_START_DATE",
+        "POLICY_END_DATE",
+        "Total Comm Amt",
+        "FROM"
+      ],
+      "header_aliases": {
+        "Endoresement": ["Endorsement", "Endorsement No", "POLICY_ENDORSEMENT_ISSUE_DATE"],
+        "Master Holder Name": ["Insured Name"],
+        "POLICY_ISSUE_DATE": ["Policy Issue Date", "Policy Issue date"],
+        "POLICY_START_DATE": ["Policy Start Date", "Risk Start Date"],
+        "POLICY_END_DATE": ["Policy End Date", "Risk End Date"],
+        "FROM": ["State", "From"]
+      },
+      "output_mapping": {
+        "Policy No": "Policy Number",
+        "Endorsement No": "Endoresement",
+        "Insured Name": "Master Holder Name",
+        "Product Code": "PRODUCT_CODE",
+        "Product Name": "PRODUCT_NAME",
+        "Policy Issue date": "POLICY_ISSUE_DATE",
+        "Risk Start Date": "POLICY_START_DATE",
+        "Risk End Date": "POLICY_END_DATE",
+        "Basic/ OD Brokerage Amount": "Total Comm Amt",
+        "State": "FROM"
+      },
+      "fixed_values": {
+        "Insurer Name": "Aditya Birla health"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 90
+      }
+    },
+    "niva_bupa": {
+      "insurer_name": "Niva Bupa",
+      "required_headers": [
+        "Policy/Proposal#",
+        "Member Name",
+        "Product ID",
+        "Plan Description",
+        "Contract Eff Date",
+        "Contract Term Date",
+        "Premium",
+        "Commission Amount",
+        "Niva State"
+      ],
+      "header_aliases": {
+        "Policy/Proposal#": ["Policy Proposal", "Policy No", "Policy Number"],
+        "Contract Eff Date": ["Risk Start Date", "Policy Start Date"],
+        "Contract Term Date": ["Risk End Date", "Policy End Date"],
+        "Commission Amount": ["Commission Amt", "Comm Amount", "Commission Amount "],
+        "Niva State": ["State", "Customer State", "Max Bupa State"]
+      },
+      "output_mapping": {
+        "Policy No": "Policy/Proposal#",
+        "Insured Name": "Member Name",
+        "Product Code": "Product ID",
+        "Product Name": "Plan Description",
+        "Risk Start Date": "Contract Eff Date",
+        "Risk End Date": "Contract Term Date",
+        "Basic/OD Premium": "Premium",
+        "Basic/ OD Brokerage Amount": "Commission Amount",
+        "State": "Niva State"
+      },
+      "fixed_values": {
+        "Insurer Name": "Niva Bupa"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 90
+      }
+    },
+    "hdfc_life": {
+      "insurer_name": "HDFC Life",
+      "required_headers": [
+        "Policy No",
+        "Client Name",
+        "Original Issue Date",
+        "RISK_COMMENCEMENT_DATE",
+        "ORIGAMT",
+        "State"
+      ],
+      "header_aliases": {
+        "Policy No": ["Policy Number", "PolicyNo"],
+        "Client Name": ["Insured Name", "Customer Name"],
+        "Original Issue Date": ["Policy Issue Date", "Original Issue Dt"],
+        "RISK_COMMENCEMENT_DATE": ["Risk Commencement Date", "Risk Start Date"],
+        "ORIGAMT": ["Orig Amt", "Original Amount", "Commission Amount"],
+        "State": ["Branch State", "Location State"]
+      },
+      "output_mapping": {
+        "Policy No": "Policy No",
+        "Insured Name": "Client Name",
+        "Policy Issue date": "Original Issue Date",
+        "Risk Start Date": "RISK_COMMENCEMENT_DATE",
+        "Basic/ OD Brokerage Amount": "ORIGAMT",
+        "State": "State"
+      },
+      "fixed_values": {
+        "Insurer Name": "HDFC Life"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 90
+      }
+    },
+    "national": {
+      "insurer_name": "National",
+      "required_headers": [
+        "Policy Number",
+        "Insured Name",
+        "OO Code",
+        "Issue Date",
+        "Effective Date",
+        "Expiry Date",
+        "Premium",
+        "Commission",
+        "Incentive Amount"
+      ],
+      "header_aliases": {
+        "Policy Number": ["Policy No", "PolicyNumber"],
+        "Issue Date": ["Policy Issue date", "Issue Dt"],
+        "Effective Date": ["Risk Start Date", "Policy Start Date"],
+        "Expiry Date": ["Risk End Date", "Policy End Date"],
+        "OO Code": ["Product Code", "OOCode"],
+        "Commission": ["Commission Amount"],
+        "Incentive Amount": ["Incentive Amt"]
+      },
+      "output_mapping": {
+        "Policy No": "Policy Number",
+        "Insured Name": "Insured Name",
+        "Product Code": "OO Code",
+        "Policy Issue date": "Issue Date",
+        "Risk Start Date": "Effective Date",
+        "Risk End Date": "Expiry Date",
+        "Basic/OD Premium": "Premium"
+      },
+      "fixed_values": {
+        "Insurer Name": "National"
+      },
+      "preprocess": {
+        "basic_od_brokerage_amount_formula": "Commission + Incentive Amount"
+      },
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 90
+      }
+    },
+    "star_health": {
+      "insurer_name": "Star health",
+      "required_headers": [
+        "POLICY_NO",
+        "INSURED_NAME",
+        "TCS BANCS PRODUCT_CODE",
+        "PRODUCT_NAME",
+        "POLICY_APPROVAL_DATE",
+        "POLICY_FROM_DATE",
+        "POLICY_TO_DATE",
+        "PREMIUM FOR REMUNERATION",
+        "BROKERAGE AS PER COST (=A - B - C)",
+        "STATE NAME"
+      ],
+      "header_aliases": {
+        "POLICY_NO": ["Policy No", "POLICY NO"],
+        "TCS BANCS PRODUCT_CODE": ["Product Code", "TCS BANCS PRODUCT CODE"],
+        "POLICY_APPROVAL_DATE": ["Policy Approval Date", "Policy Issue date"],
+        "POLICY_FROM_DATE": ["Risk Start Date", "Policy Start Date"],
+        "POLICY_TO_DATE": ["Risk End Date", "Policy End Date"],
+        "BROKERAGE AS PER COST (=A - B - C)": [
+          "BROKERAGE AS PER COST (A - B)",
+          "BROKERAGE AS PER COST (=A - B)",
+          "Brokerage As Per Cost"
+        ],
+        "STATE NAME": ["State", "STATE_NAME"]
+      },
+      "output_mapping": {
+        "Policy No": "POLICY_NO",
+        "Insured Name": "INSURED_NAME",
+        "Product Code": "TCS BANCS PRODUCT_CODE",
+        "Product Name": "PRODUCT_NAME",
+        "Policy Issue date": "POLICY_APPROVAL_DATE",
+        "Risk Start Date": "POLICY_FROM_DATE",
+        "Risk End Date": "POLICY_TO_DATE",
+        "Basic/OD Premium": "PREMIUM FOR REMUNERATION",
+        "Basic/ OD Brokerage Amount": "BROKERAGE AS PER COST (=A - B - C)",
+        "State": "STATE NAME"
+      },
+      "fixed_values": {
+        "Insurer Name": "Star health"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "zurick_kotak": {
+      "insurer_name": "Zurick Kotak",
+      "required_headers": [
+        "POLICY NO",
+        "Endorsement No",
+        "CUSTOMER NAME",
+        "PRODUCT CODE",
+        "PRODUCT NAME",
+        "PROPOSAL DATE",
+        "POLICY INCEPTION DATE",
+        "POLICY EXPIRY DATE",
+        "BASIC PREMIUM/OD PREMIUM",
+        "OD / Basic commission",
+        "Motor TP commission",
+        "BRANCH NAME"
+      ],
+      "header_aliases": {
+        "POLICY NO": ["Policy No", "Policy Number"],
+        "PROPOSAL DATE": ["Proposal Date", "Policy Issue date"],
+        "POLICY INCEPTION DATE": ["Risk Start Date", "Policy Start Date"],
+        "POLICY EXPIRY DATE": ["Risk End Date", "Policy End Date"],
+        "BASIC PREMIUM/OD PREMIUM": ["Basic Premium", "OD Premium"],
+        "OD / Basic commission": ["OD Basic commission", "OD Commission", "Basic Commission"],
+        "Motor TP commission": ["TP commission", "TP Brokerage Amount"],
+        "BRANCH NAME": ["State", "Branch"]
+      },
+      "output_mapping": {
+        "Policy No": "POLICY NO",
+        "Endorsement No": "Endorsement No",
+        "Insured Name": "CUSTOMER NAME",
+        "Product Code": "PRODUCT CODE",
+        "Product Name": "PRODUCT NAME",
+        "Policy Issue date": "PROPOSAL DATE",
+        "Risk Start Date": "POLICY INCEPTION DATE",
+        "Risk End Date": "POLICY EXPIRY DATE",
+        "Basic/OD Premium": "BASIC PREMIUM/OD PREMIUM",
+        "Basic/ OD Brokerage Amount": "OD / Basic commission",
+        "TP Brokerage Amount": "Motor TP commission",
+        "State": "BRANCH NAME"
+      },
+      "fixed_values": {
+        "Insurer Name": "Zurick Kotak"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "new_india": {
+      "insurer_name": "New India",
+      "required_headers": [
+        "Policy Number",
+        "Endorsement Number",
+        "Insured Name",
+        "Policy Inception Date",
+        "Policy Expiry Date",
+        "Premium",
+        "Brokerage",
+        "Invoice Number",
+        "Invoice Date"
+      ],
+      "header_aliases": {
+        "Policy Inception Date": [
+          "Effective Start Date/ Policy Inception Date",
+          "Effective Start Date",
+          "Risk Start Date"
+        ],
+        "Premium": ["Premium Amount", "Basic/OD Premium"],
+        "Brokerage": ["Commission", "Basic/ OD Brokerage Amount"],
+        "Invoice Number": ["Invoice No"],
+        "Invoice Date": ["Invoice Dt"]
+      },
+      "output_mapping": {
+        "Invoice Number": "Invoice Number",
+        "Invoice Date": "Invoice Date",
+        "Policy No": "Policy Number",
+        "Endorsement No": "Endorsement Number",
+        "Insured Name": "Insured Name",
+        "Risk Start Date": "Policy Inception Date",
+        "Risk End Date": "Policy Expiry Date",
+        "Basic/OD Premium": "Premium",
+        "Basic/ OD Brokerage Amount": "Brokerage"
+      },
+      "fixed_values": {
+        "Insurer Name": "New India"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "magma": {
+      "insurer_name": "Magma",
+      "required_headers": [
+        "Policy No",
+        "CUSTOMER_NAME",
+        "Product Code",
+        "Product Desc",
+        "POLICY_DATE",
+        "INC_DATE",
+        "Risk End Date",
+        "OD_PREM",
+        "TP/TRS_PREM",
+        "Total Commission For Invoicing (1st Yr)",
+        "State of Branch"
+      ],
+      "header_aliases": {
+        "CUSTOMER_NAME": ["Customer Name", "Insured Name"],
+        "POLICY_DATE": ["Policy Date", "Policy Issue date"],
+        "INC_DATE": ["Inception Date", "Risk Start Date"],
+        "Risk End Date": ["RISK_END_DATE", "Policy Expiry Date", "Risk End Dt"],
+        "OD_PREM": ["OD Premium", "Basic/OD Premium"],
+        "TP/TRS_PREM": ["TP Premium", "TP TSR Premium"],
+        "State of Branch": ["State", "Branch State"]
+      },
+      "output_mapping": {
+        "Policy No": "Policy No",
+        "Insured Name": "CUSTOMER_NAME",
+        "Product Code": "Product Code",
+        "Product Name": "Product Desc",
+        "Policy Issue date": "POLICY_DATE",
+        "Risk Start Date": "INC_DATE",
+        "Risk End Date": "Risk End Date",
+        "Basic/OD Premium": "OD_PREM",
+        "TP Premium": "TP/TRS_PREM",
+        "Basic/ OD Brokerage Amount": "Total Commission For Invoicing (1st Yr)",
+        "State": "State of Branch"
+      },
+      "fixed_values": {
+        "Insurer Name": "Magma"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "sbi_general": {
+      "insurer_name": "SBI General",
+      "required_headers": [
+        "POLICY_NO",
+        "ENDORSEMENT_NO",
+        "INSURED_NAME",
+        "PRODUCT_CODE",
+        "PRODUCT_NAME",
+        "POLICY_ISSUE_DATE",
+        "POLICY_START_DATE",
+        "POLICY_EXP_DATE",
+        "COMMISSION_PREMIUM",
+        "TOTAL_COMMISSION_AMOUNT",
+        "To Location_ State(Servicing Branch )"
+      ],
+      "header_aliases": {
+        "POLICY_NO": ["Policy No", "POLICY NO"],
+        "ENDORSEMENT_NO": ["Endorsement No", "ENDORSEMENT NO"],
+        "INSURED_NAME": ["Insured Name", "Customer Name"],
+        "POLICY_ISSUE_DATE": ["Policy Issue Date", "Policy Issue date"],
+        "POLICY_START_DATE": ["Risk Start Date", "Policy Start Date"],
+        "POLICY_EXP_DATE": ["Risk End Date", "Policy Expiry Date"],
+        "COMMISSION_PREMIUM": ["Basic/OD Premium", "Commission Premium"],
+        "TOTAL_COMMISSION_AMOUNT": ["Total Commission Amount", "Commission Amount"],
+        "To Location_ State(Servicing Branch )": [
+          "State",
+          "To Location State(Servicing Branch)",
+          "Servicing Branch State"
+        ]
+      },
+      "output_mapping": {
+        "Policy No": "POLICY_NO",
+        "Endorsement No": "ENDORSEMENT_NO",
+        "Insured Name": "INSURED_NAME",
+        "Product Code": "PRODUCT_CODE",
+        "Product Name": "PRODUCT_NAME",
+        "Policy Issue date": "POLICY_ISSUE_DATE",
+        "Risk Start Date": "POLICY_START_DATE",
+        "Risk End Date": "POLICY_EXP_DATE",
+        "Basic/OD Premium": "COMMISSION_PREMIUM",
+        "Basic/ OD Brokerage Amount": "TOTAL_COMMISSION_AMOUNT",
+        "State": "To Location_ State(Servicing Branch )"
+      },
+      "fixed_values": {
+        "Insurer Name": "SBI General"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "royal_sundaram": {
+      "insurer_name": "Royal Sundaram",
+      "required_headers": [
+        "POLICY ID",
+        "CLIENT NAME",
+        "PRODUCT CODE",
+        "POLICY ENTRY DATE",
+        "PREMIUM EFFECTIVE DATE",
+        "OD / BASE PREMIUM",
+        "TP PREMIUM",
+        "COMMISSION - OD / BASE",
+        "COMMISSION - TP",
+        "RS STATE"
+      ],
+      "header_aliases": {
+        "POLICY ID": ["Policy No", "POLICY_ID"],
+        "CLIENT NAME": ["Insured Name", "Customer Name"],
+        "POLICY ENTRY DATE": ["Policy Issue date", "Policy Entry Date"],
+        "PREMIUM EFFECTIVE DATE": ["Risk Start Date", "Premium Effective Date"],
+        "OD / BASE PREMIUM": ["OD Premium", "Base Premium", "Basic/OD Premium"],
+        "TP PREMIUM": ["TP Premium"],
+        "COMMISSION - OD / BASE": ["OD Commission", "Base Commission", "Basic/ OD Brokerage Amount"],
+        "COMMISSION - TP": ["TP Commission", "TP Brokerage Amount"],
+        "RS STATE": ["State", "RTO STATE"]
+      },
+      "output_mapping": {
+        "Policy No": "POLICY ID",
+        "Insured Name": "CLIENT NAME",
+        "Product Code": "PRODUCT CODE",
+        "Policy Issue date": "POLICY ENTRY DATE",
+        "Risk Start Date": "PREMIUM EFFECTIVE DATE",
+        "Basic/OD Premium": "OD / BASE PREMIUM",
+        "TP Premium": "TP PREMIUM",
+        "Basic/ OD Brokerage Amount": "COMMISSION - OD / BASE",
+        "TP Brokerage Amount": "COMMISSION - TP",
+        "State": "RS STATE"
+      },
+      "fixed_values": {
+        "Insurer Name": "Royal Sundaram"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "cholamandalam": {
+      "insurer_name": "CholaMandalam",
+      "required_headers": [
+        "POLICY_NO",
+        "INSURED_NAME",
+        "PRODUCT",
+        "POLICY_DATE",
+        "RSD",
+        "RED",
+        "OWN_DAMAGE_PREMIUM",
+        "THIRD_PARTY_PREMIUM",
+        "Total Payout",
+        "TXT_BUSI_LOC_STATE"
+      ],
+      "header_aliases": {
+        "POLICY_NO": ["Policy No", "Policy Number"],
+        "INSURED_NAME": ["Insured Name", "Customer Name"],
+        "PRODUCT": ["Product Code", "Product"],
+        "POLICY_DATE": ["Policy Issue date", "Policy Date"],
+        "RSD": ["Risk Start Date", "Policy Start Date"],
+        "RED": ["Risk End Date", "Policy End Date"],
+        "OWN_DAMAGE_PREMIUM": ["OD Premium", "Basic/OD Premium"],
+        "THIRD_PARTY_PREMIUM": ["TP Premium", "Third Party Premium"],
+        "Total Payout": ["Total Brokerage", "Brokerage Amount"],
+        "TXT_BUSI_LOC_STATE": ["State", "Business Location State"]
+      },
+      "output_mapping": {
+        "Policy No": "POLICY_NO",
+        "Insured Name": "INSURED_NAME",
+        "Product Code": "PRODUCT",
+        "Policy Issue date": "POLICY_DATE",
+        "Risk Start Date": "RSD",
+        "Risk End Date": "RED",
+        "Basic/OD Premium": "OWN_DAMAGE_PREMIUM",
+        "TP Premium": "THIRD_PARTY_PREMIUM",
+        "Basic/ OD Brokerage Amount": "Total Payout",
+        "State": "TXT_BUSI_LOC_STATE"
+      },
+      "fixed_values": {
+        "Insurer Name": "CholaMandalam"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "liberty_gen": {
+      "insurer_name": "Liberty Gen",
+      "required_headers": [
+        "POLICY/ENDORSEMENT NO.",
+        "INSURED NAME",
+        "PRODUCT CODE",
+        "PRODUCT NAME",
+        "POLICY ISSUE DATE",
+        "POLICY START DATE",
+        "POLICY END DATE",
+        "GWP",
+        "FINAL COMM TO BE PAID",
+        "BRANCH STATE"
+      ],
+      "header_aliases": {
+        "POLICY/ENDORSEMENT NO.": ["Policy No", "Policy Endorsement No", "POLICY ENDORSEMENT NO"],
+        "INSURED NAME": ["Insured Name", "Customer Name"],
+        "POLICY ISSUE DATE": ["Policy Issue date", "Policy Issue Date"],
+        "POLICY START DATE": ["Risk Start Date", "Policy Start Date"],
+        "POLICY END DATE": ["Risk End Date", "Policy End Date"],
+        "GWP": ["Basic/OD Premium", "Gross Written Premium"],
+        "FINAL COMM TO BE PAID": ["Final Commission To Be Paid", "Commission Amount"],
+        "BRANCH STATE": ["State", "Branch State"]
+      },
+      "output_mapping": {
+        "Policy No": "POLICY/ENDORSEMENT NO.",
+        "Insured Name": "INSURED NAME",
+        "Product Code": "PRODUCT CODE",
+        "Product Name": "PRODUCT NAME",
+        "Policy Issue date": "POLICY ISSUE DATE",
+        "Risk Start Date": "POLICY START DATE",
+        "Risk End Date": "POLICY END DATE",
+        "Basic/OD Premium": "GWP",
+        "Basic/ OD Brokerage Amount": "FINAL COMM TO BE PAID",
+        "State": "BRANCH STATE"
+      },
+      "fixed_values": {
+        "Insurer Name": "Liberty Gen"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "generali_central": {
+      "insurer_name": "Generali Central",
+      "required_headers": [
+        "POLICY_NO",
+        "POLICY_ENDT_NO",
+        "COMBINE_CLIENT_NAME",
+        "LOB_CODE",
+        "EFFDATE",
+        "POL_STR_DT",
+        "POL_END_DT",
+        "TOTAL_PREM",
+        "Total Com",
+        "State"
+      ],
+      "header_aliases": {
+        "POLICY_NO": ["Policy No", "POLICY NO"],
+        "POLICY_ENDT_NO": ["Endorsement No", "POLICY_ENDORSEMENT_NO"],
+        "COMBINE_CLIENT_NAME": ["Insured Name", "Client Name"],
+        "LOB_CODE": ["Product Code", "LOB Code"],
+        "EFFDATE": ["Policy Issue date", "Effective Date"],
+        "POL_STR_DT": ["Risk Start Date", "Policy Start Date"],
+        "POL_END_DT": ["Risk End Date", "Policy End Date"],
+        "TOTAL_PREM": ["Basic/OD Premium", "Total Premium"],
+        "Total Com": ["Total Commission", "Basic/ OD Brokerage Amount"],
+        "State": ["ZSTATENAME", "RTA_STATE"]
+      },
+      "output_mapping": {
+        "Policy No": "POLICY_NO",
+        "Endorsement No": "POLICY_ENDT_NO",
+        "Insured Name": "COMBINE_CLIENT_NAME",
+        "Product Code": "LOB_CODE",
+        "Policy Issue date": "EFFDATE",
+        "Risk Start Date": "POL_STR_DT",
+        "Risk End Date": "POL_END_DT",
+        "Basic/OD Premium": "TOTAL_PREM",
+        "Basic/ OD Brokerage Amount": "Total Com",
+        "State": "State"
+      },
+      "fixed_values": {
+        "Insurer Name": "Generali Central"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "go_digit": {
+      "insurer_name": "Go Digit",
+      "required_headers": [
+        "policy_number",
+        "insured_person",
+        "product_code",
+        "product_name",
+        "policy_issue_date",
+        "risk_inc_date",
+        "risk_exp_date",
+        "net_premium",
+        "TOTAL_AMT",
+        "state"
+      ],
+      "header_aliases": {
+        "policy_number": ["Policy No", "policy no"],
+        "insured_person": ["Insured Name", "insured person"],
+        "policy_issue_date": ["Policy Issue date", "policy issue date"],
+        "risk_inc_date": ["Risk Start Date", "risk start date"],
+        "risk_exp_date": ["Risk End Date", "risk end date"],
+        "net_premium": ["Basic/OD Premium", "Net Premium"],
+        "TOTAL_AMT": ["Total Amt", "Commission Amount", "Basic/ OD Brokerage Amount"],
+        "state": ["State", "state_name"]
+      },
+      "output_mapping": {
+        "Policy No": "policy_number",
+        "Insured Name": "insured_person",
+        "Product Code": "product_code",
+        "Product Name": "product_name",
+        "Policy Issue date": "policy_issue_date",
+        "Risk Start Date": "risk_inc_date",
+        "Risk End Date": "risk_exp_date",
+        "Basic/OD Premium": "net_premium",
+        "Basic/ OD Brokerage Amount": "TOTAL_AMT",
+        "State": "state"
+      },
+      "fixed_values": {
+        "Insurer Name": "Go Digit"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "indusind": {
+      "insurer_name": "IndusInd",
+      "required_headers": [
+        "PolicyNumber",
+        "InsuredName",
+        "PremiumAmountFinal",
+        "FinalIRDAComm",
+        "StateName"
+      ],
+      "header_aliases": {
+        "PolicyNumber": ["Policy No", "Policy Number"],
+        "InsuredName": ["Insured Name", "Customer Name"],
+        "PremiumAmountFinal": ["PremiumAmount", "Basic/OD Premium", "Premium Amount"],
+        "FinalIRDAComm": ["IRDA Commission", "Basic/ OD Brokerage Amount"],
+        "StateName": ["State", "State Name"]
+      },
+      "output_mapping": {
+        "Policy No": "PolicyNumber",
+        "Insured Name": "InsuredName",
+        "Basic/OD Premium": "PremiumAmountFinal",
+        "Basic/ OD Brokerage Amount": "FinalIRDAComm",
+        "State": "StateName"
+      },
+      "fixed_values": {
+        "Insurer Name": "IndusInd"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    },
+    "bajaj": {
+      "insurer_name": "Bajaj",
+      "required_headers": [
+        "POLICY_REFERENCE",
+        "CUSTOMER NAME",
+        "PRODUCT",
+        "POLICY DATE",
+        "RID DATE",
+        "NET PREMIUM",
+        "TOTAL COMMISSION"
+      ],
+      "header_aliases": {
+        "POLICY_REFERENCE": ["Policy No", "Policy Reference"],
+        "CUSTOMER NAME": ["Insured Name", "Customer Name"],
+        "PRODUCT": ["Product Code", "Product"],
+        "POLICY DATE": ["Policy Issue date", "Policy Date"],
+        "RID DATE": ["Risk Start Date", "RI START DATE"],
+        "NET PREMIUM": ["Basic/OD Premium", "Net Premium"],
+        "TOTAL COMMISSION": ["Basic/ OD Brokerage Amount", "Total Commission"]
+      },
+      "output_mapping": {
+        "Policy No": "POLICY_REFERENCE",
+        "Insured Name": "CUSTOMER NAME",
+        "Product Code": "PRODUCT",
+        "Policy Issue date": "POLICY DATE",
+        "Risk Start Date": "RID DATE",
+        "Basic/OD Premium": "NET PREMIUM",
+        "Basic/ OD Brokerage Amount": "TOTAL COMMISSION"
+      },
+      "fixed_values": {
+        "Insurer Name": "Bajaj"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
+    }
+  }
+}
+
