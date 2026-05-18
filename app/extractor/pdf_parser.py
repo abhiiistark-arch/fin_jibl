@@ -58,11 +58,15 @@ def _fuzz_score(a_norm: str, b_norm: str) -> float:
     return max(base, token, partial) / 100.0
 
 
-def find_column_assignments(headers: Sequence[str]) -> tuple[dict[str, str], dict[str, str]]:
+def find_column_assignments(
+    headers: Sequence[str],
+    expected_labels: Sequence[str] | None = None,
+) -> tuple[dict[str, str], dict[str, str]]:
     """
     Bidirectional map: pdf column header -> canonical expected label,
     canonical -> pdf header (inverse). Greedy assignment by best global scores.
     """
+    schema = list(expected_labels) if expected_labels is not None else EXPECTED_SCHEMA_LABELS
     header_triples: list[tuple[str, str, str]] = []
     for raw in headers:
         r = clean_cell_string(raw)
@@ -71,7 +75,7 @@ def find_column_assignments(headers: Sequence[str]) -> tuple[dict[str, str], dic
         header_triples.append((r, normalize_header(r), r))
 
     candidates: list[tuple[float, str, str]] = []
-    for exp in EXPECTED_SCHEMA_LABELS:
+    for exp in schema:
         en = normalize_header(exp)
         best_s = 0.0
         best_pdf = ""
@@ -102,10 +106,14 @@ def find_column_assignments(headers: Sequence[str]) -> tuple[dict[str, str], dic
     return pdf_to_expected, expected_to_pdf
 
 
-def validate_table(headers: Sequence[str]) -> tuple[bool, dict[str, str], dict[str, str]]:
-    """Valid when at least 5 of 9 schema columns fuzzy-match headers."""
-    pdf_to_expected, expected_to_pdf = find_column_assignments(headers)
-    if len(expected_to_pdf) >= 5:
+def validate_table(
+    headers: Sequence[str],
+    expected_labels: Sequence[str] | None = None,
+    min_matches: int = 5,
+) -> tuple[bool, dict[str, str], dict[str, str]]:
+    """Valid when at least min_matches schema columns fuzzy-match headers."""
+    pdf_to_expected, expected_to_pdf = find_column_assignments(headers, expected_labels)
+    if len(expected_to_pdf) >= min_matches:
         return True, pdf_to_expected, expected_to_pdf
     return False, {}, {}
 
@@ -138,7 +146,11 @@ def _row_starts_secondary_table_section(row: Sequence[Any]) -> bool:
     return normalize_header(non_empty[0]) == _SECTION_BREAK_DEPARTMENT_NAME
 
 
-def find_schema_match_in_matrix(matrix: Sequence[Sequence[Any]]) -> Optional[SchemaMatch]:
+def find_schema_match_in_matrix(
+    matrix: Sequence[Sequence[Any]],
+    expected_labels: Sequence[str] | None = None,
+    min_matches: int = 5,
+) -> Optional[SchemaMatch]:
     """
     Scan top rows for the commission header line (handles header not row 0, merged/noise rows).
     """
@@ -150,7 +162,7 @@ def find_schema_match_in_matrix(matrix: Sequence[Sequence[Any]]) -> Optional[Sch
         if not any(row_cells):
             continue
         headers_list = _dedupe_header(list(row_cells))
-        ok, pdf_to_expected, _ = validate_table(headers_list)
+        ok, pdf_to_expected, _ = validate_table(headers_list, expected_labels, min_matches)
         if not ok:
             continue
         body = list(matrix[i + 1 :])

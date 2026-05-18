@@ -7,20 +7,33 @@ from __future__ import annotations
 import io
 import json
 import logging
+import os
+import secrets
 import tempfile
 from pathlib import Path
 
 import pandas as pd
-import pymupdf
 from flask import Flask, Request, jsonify, make_response, render_template_string, request, send_file
 from werkzeug.datastructures import FileStorage
 from werkzeug.utils import secure_filename
 
+from app.admin.routes import admin_bp
 from app.excel_pipeline.config_loader import load_insurer_configs
 from app.excel_pipeline.excel_writer import write_consolidated_excel
 from app.excel_pipeline.processor import InsurerBatchProcessor
-from app.extractor.mapper import rows_to_output_dataframe
-from app.extractor.pdf_parser import extract_upload_bytes
+from app.extractor.mapper import (
+    apply_oriental_worksheet_merges,
+    rows_to_new_india_output_dataframe,
+    rows_to_oriental_output_dataframe,
+    rows_to_output_dataframe,
+)
+from app.extractor.new_india_parser import (
+    get_new_india_fixed_values,
+    get_new_india_format_mappings,
+)
+from app.extractor.oriental_parser import finalize_oriental_extracted_rows, get_oriental_fixed_values
+from app.extractor.pdf_jobs import InsurerPipeline, PdfUploadJob, extract_upload_jobs_parallel
+from app.utils.parallel import run_parallel_map
 
 logger = logging.getLogger(__name__)
 
@@ -110,11 +123,21 @@ def configure_logging() -> None:
 def create_app() -> Flask:
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 80 * 1024 * 1024
+    app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     if not EXCEL_CONFIG_PATH.exists():
         raise FileNotFoundError(f"Excel insurer config missing: {EXCEL_CONFIG_PATH}")
-    insurer_configs = load_insurer_configs(EXCEL_CONFIG_PATH)
+
+    config_state: dict[str, object] = {
+        "insurer_configs": load_insurer_configs(EXCEL_CONFIG_PATH),
+    }
+
+    def refresh_insurer_configs() -> None:
+        config_state["insurer_configs"] = load_insurer_configs(EXCEL_CONFIG_PATH)
+
+    app.refresh_insurer_configs = refresh_insurer_configs  # type: ignore[attr-defined]
+    app.register_blueprint(admin_bp)
 
     INDEX_HTML = """<!DOCTYPE html>
 <html lang="en">
@@ -146,12 +169,20 @@ def create_app() -> Flask:
     .status-panel { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; border: 1px solid #86efac; background: #f0fdf4; color: #14532d; }
     .status-panel.error { border-color: #fecaca; background: #fef2f2; color: #7f1d1d; }
     .muted { color: #64748b; font-size: 0.9rem; }
+    .page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
+    .btn-admin { background: #1e293b; color: #fff; border: 1px solid #475569; padding: 8px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
+    .btn-admin:hover { background: #334155; }
   </style>
 </head>
 <body>
   <div class="card">
+    <div class="page-header">
+      <div>
     <h1>Finance Conversion Portal</h1>
     <p class="sub">Upload and process PDF or Excel files. In Excel mode, you can add multiple insurers in one run and get one consolidated output.</p>
+      </div>
+      <a class="btn-admin" href="{{ url_for('admin.login') }}">Admin</a>
+    </div>
     <form action="/upload" method="post" enctype="multipart/form-data" id="mainForm">
       <input type="hidden" id="modeField" name="mode" value="excel">
       <div class="tabs">
@@ -167,6 +198,7 @@ def create_app() -> Flask:
             <select id="pdf_insurer" name="pdf_insurer">
               <option value="united_india">United India</option>
               <option value="oriental">Oriental</option>
+              <option value="new_india">New India</option>
             </select>
           </div>
           <div class="field">
@@ -384,6 +416,7 @@ def create_app() -> Flask:
 
     @app.route("/", methods=["GET"])
     def index():
+        insurer_configs = config_state["insurer_configs"]  # type: ignore[assignment]
         sorted_insurers = sorted(
             insurer_configs.items(), key=lambda item: item[1].insurer_name.lower()
         )
@@ -395,6 +428,7 @@ def create_app() -> Flask:
 
     @app.route("/upload", methods=["POST"])
     def upload():
+        insurer_configs = config_state["insurer_configs"]  # type: ignore[assignment]
         mode = (request.form.get("mode") or "pdf").strip().lower()
         if mode == "excel":
             excel_batches = collect_excel_batches(request)
@@ -411,20 +445,33 @@ def create_app() -> Flask:
                         return jsonify({"error": f"Batch {batch_no}: invalid insurer selected."}), 400
                     if not excel_uploads:
                         return jsonify({"error": f"Batch {batch_no}: no Excel files uploaded."}), 400
-
-                    insurer = insurer_configs[insurer_key]
-                    temp_paths = save_excel_uploads(excel_uploads)
-                    all_temp_paths.extend(temp_paths)
                     total_uploaded_files += len(excel_uploads)
 
+                def _process_excel_batch(
+                    item: tuple[int, str, list[FileStorage]],
+                ) -> tuple[int, str, pd.DataFrame, list[Path]]:
+                    batch_no, insurer_key, excel_uploads = item
+                    insurer = insurer_configs[insurer_key]
+                    temp_paths = save_excel_uploads(excel_uploads)
                     processor = InsurerBatchProcessor(insurer)
                     output_df = processor.process_files(temp_paths)
-                    if output_df.empty:
-                        logger.warning("Batch %d produced no rows for insurer %s", batch_no, insurer.insurer_name)
-                        continue
+                    return batch_no, insurer.insurer_name, output_df, temp_paths
 
+                batch_items = [
+                    (batch_no, insurer_key, excel_uploads)
+                    for batch_no, (insurer_key, excel_uploads) in enumerate(excel_batches, start=1)
+                ]
+                batch_results = run_parallel_map(_process_excel_batch, batch_items)
+
+                for batch_no, insurer_name, output_df, temp_paths in batch_results:
+                    all_temp_paths.extend(temp_paths)
+                    if output_df.empty:
+                        logger.warning(
+                            "Batch %d produced no rows for insurer %s", batch_no, insurer_name
+                        )
+                        continue
                     all_batches.append(output_df)
-                    processed_insurers.append(insurer.insurer_name)
+                    processed_insurers.append(insurer_name)
 
                 if not all_batches:
                     return jsonify({"error": "No valid tables/records found for uploaded insurer batches."}), 400
@@ -460,17 +507,6 @@ def create_app() -> Flask:
                         logger.warning("Could not remove temp file: %s", p)
 
         pdf_insurer = (request.form.get("pdf_insurer") or "united_india").strip().lower()
-        if pdf_insurer == "oriental":
-            dev_html = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Development Phase</title>
-<style>
-body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:Segoe UI, system-ui; background:#f8fafc; color:#0f172a; }
-.box { background:#fff; border:1px solid #cbd5e1; border-radius:14px; padding:24px 28px; box-shadow:0 14px 32px rgba(15,23,42,.1); max-width:560px; }
-h2 { margin:0 0 8px; color:#0f766e; } p { margin:0; color:#334155; line-height:1.5; }
-a { display:inline-block; margin-top:14px; color:#0d9488; text-decoration:none; font-weight:600; }
-</style></head><body><div class="box"><h2>Oriental flow is in development phase</h2><p>Please select United India to run the current PDF processing logic.</p><a href="/">Back to home</a></div></body></html>"""
-            return make_response(dev_html, 200)
-
         file_list = collect_uploaded_pdf_files(request)
         if not file_list:
             logger.warning("Upload missing PDF(s).")
@@ -479,40 +515,89 @@ a { display:inline-block; margin-top:14px; color:#0d9488; text-decoration:none; 
         preview = request.form.get("preview") == "1" or request.args.get("preview") == "1"
         combined_rows: list[dict[str, object]] = []
         source_names: list[str] = []
+        use_oriental_pipeline = pdf_insurer == "oriental"
+        use_new_india_pipeline = pdf_insurer == "new_india"
+        format_row_counts: dict[str, int] = {}
 
+        if use_oriental_pipeline:
+            pipeline: InsurerPipeline = "oriental"
+        elif use_new_india_pipeline:
+            pipeline = "new_india"
+        else:
+            pipeline = "united_india"
+
+        upload_jobs: list[PdfUploadJob] = []
         for fh in file_list:
             fname = fh.filename or "upload.pdf"
             raw = fh.read()
-            if not raw:
-                logger.warning("Empty upload: %s", fname)
-                return jsonify({"error": "Empty file.", "file": fname}), 400
-            if not raw.startswith(b"%PDF"):
-                logger.error("Invalid PDF signature: %s", fname)
-                return jsonify({"error": "Invalid PDF upload (missing %PDF header).", "file": fname}), 400
+            upload_jobs.append(PdfUploadJob(filename=fname, raw=raw, pipeline=pipeline))
 
-            try:
-                preview_doc = pymupdf.open(stream=raw, filetype="pdf")
-                preview_doc.close()
-            except Exception as e:
-                logger.error("Unreadable PDF %s: %s", fname, e)
-                return jsonify({"error": "Unreadable or corrupt PDF.", "file": fname, "detail": str(e)}), 400
+        try:
+            extract_results = extract_upload_jobs_parallel(upload_jobs)
+        except ValueError as exc:
+            logger.warning("PDF validation failed: %s", exc)
+            return jsonify({"error": str(exc)}), 400
 
-            parsed = extract_upload_bytes(raw, filename=fname)
+        for result in extract_results:
+            if result.pipeline == "new_india":
+                use_new_india_pipeline = True
+            if result.pipeline == "oriental":
+                use_oriental_pipeline = True
+            for fmt_id, count in result.format_row_counts.items():
+                format_row_counts[fmt_id] = format_row_counts.get(fmt_id, 0) + count
+            combined_rows.extend(result.parsed.rows)
+            source_names.append(result.filename)
+
+        if use_oriental_pipeline:
+            combined_rows = finalize_oriental_extracted_rows(combined_rows)
+            if not combined_rows:
+                return jsonify(
+                    {
+                        "error": (
+                            "No Oriental commission table rows found. "
+                            "Ensure the PDF contains the broker commission table with Policy No. and Insured Name."
+                        )
+                    }
+                ), 400
             logger.info(
-                "Upload PDF=%s valid_table_found=%s row_count=%d",
-                fname,
-                bool(parsed.matched_headers),
-                len(parsed.rows),
+                "Oriental combined export: %d row(s) from %d PDF(s)",
+                len(combined_rows),
+                len(source_names),
             )
-            combined_rows.extend(parsed.rows)
-            source_names.append(fname)
-
-        df = rows_to_output_dataframe(combined_rows)
+            df = rows_to_oriental_output_dataframe(
+                combined_rows,
+                fixed_values=get_oriental_fixed_values(),
+            )
+        elif use_new_india_pipeline:
+            if not combined_rows:
+                return jsonify(
+                    {
+                        "error": (
+                            "No New India commission tables found. "
+                            "Use format 1 or format 2 PDFs with Policy Number and Insured Name columns."
+                        )
+                    }
+                ), 400
+            logger.info(
+                "New India combined export: %d row(s) from %d PDF(s); format breakdown=%s",
+                len(combined_rows),
+                len(source_names),
+                format_row_counts,
+            )
+            df = rows_to_new_india_output_dataframe(
+                combined_rows,
+                fixed_values=get_new_india_fixed_values(),
+                format_mappings=get_new_india_format_mappings(),
+            )
+        else:
+            df = rows_to_output_dataframe(combined_rows)
         excel_buf = io.BytesIO()
 
         try:
             with pd.ExcelWriter(excel_buf, engine="openpyxl") as writer:
                 df.to_excel(writer, index=False, sheet_name="Commission")
+                if use_oriental_pipeline:
+                    apply_oriental_worksheet_merges(writer.book["Commission"], df)
             excel_buf.seek(0)
         except Exception as e:
             logger.exception(
@@ -549,7 +634,12 @@ a { display:inline-block; margin-top:14px; color:#0d9488; text-decoration:none; 
         resp.headers["X-Processed-Rows"] = str(len(df))
         resp.headers["X-Source-Pdf-Count"] = str(pdf_count)
         resp.headers["X-Flow-Mode"] = "pdf"
-        resp.headers["X-Insurer"] = "United India"
+        if use_oriental_pipeline:
+            resp.headers["X-Insurer"] = "Oriental"
+        elif use_new_india_pipeline:
+            resp.headers["X-Insurer"] = "New India"
+        else:
+            resp.headers["X-Insurer"] = "United India"
         return resp
 
     @app.route("/health", methods=["GET"])

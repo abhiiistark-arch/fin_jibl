@@ -1,0 +1,124 @@
+{
+  "new_india": {
+    "insurer_name": "New India",
+    "fixed_values": {
+      "Insurer Name": "New India"
+    },
+    "formats": [
+      {
+        "id": "format_1",
+        "schema_labels": [
+          "Department",
+          "Policy Number",
+          "Endorsement Number",
+          "Insured Name",
+          "Client Type",
+          "Effective Start Date",
+          "Policy Expiry Date",
+          "Premium Amount",
+          "Commission"
+        ],
+        "min_matches": 6,
+        "required_columns": ["Policy Number", "Insured Name"],
+        "section_break_headers": ["Department"],
+        "output_mapping": {
+          "Policy Number": "Policy No",
+          "Endorsement Number": "Endorsement No",
+          "Insured Name": "Insured Name",
+          "Effective Start Date": "Risk Start Date",
+          "Policy Expiry Date": "Risk End Date",
+          "Premium Amount": "Basic/OD Premium",
+          "Commission": "Basic/ OD Brokerage Amount"
+        }
+      },
+      {
+        "id": "format_2",
+        "schema_labels": [
+          "Invoice Number",
+          "Invoice Date",
+          "Dept",
+          "Policy Number",
+          "Endorsement Number",
+          "Insured Name",
+          "Insured Type",
+          "Policy Inception Date",
+          "Policy Expiry Date",
+          "Commission Percentage",
+          "Premium",
+          "Commission",
+          "Portal Expenses"
+        ],
+        "min_matches": 6,
+        "required_columns": ["Policy Number", "Insured Name"],
+        "section_break_headers": ["Dept"],
+        "output_mapping": {
+          "Policy Number": "Policy No",
+          "Endorsement Number": "Endorsement No",
+          "Insured Name": "Insured Name",
+          "Policy Inception Date": "Risk Start Date",
+          "Policy Expiry Date": "Risk End Date",
+          "Premium": "Basic/OD Premium",
+          "Commission": "Basic/ OD Brokerage Amount",
+          "Invoice Number": "Invoice Number",
+          "Invoice Date": "Invoice Date"
+        }
+      }
+    ]
+  },
+  "united_india": {
+    "insurer_name": "United India",
+    "fixed_values": {
+      "Insurer Name": "United India"
+    },
+    "schema_labels": [
+      "Dept Code",
+      "Department Name",
+      "Policy/ Endt number",
+      "Insured Name",
+      "Policy Expiry Date",
+      "ELG Premium Amount",
+      "Ineligible Amount",
+      "Commission Amount",
+      "Insured Type"
+    ],
+    "output_mapping": {
+      "Policy/ Endt number": "Policy No",
+      "Insured Name": "Insured Name",
+      "Policy Expiry Date": "Risk End Date",
+      "ELG Premium Amount": "Basic/OD Premium",
+      "Commission Amount": "Basic/ OD Brokerage Amount"
+    }
+  },
+  "oriental": {
+    "insurer_name": "Oriental",
+    "fixed_values": {
+      "Insurer Name": "Oriental"
+    },
+    "schema_labels": [
+      "Dept Description",
+      "Prod. Code Description",
+      "Pol.Type",
+      "Policy No.",
+      "Instl No.",
+      "Insured Name",
+      "Colln. No.",
+      "Cvr. Type",
+      "Premium / Ref. Premium (Rs.)",
+      "Comm. Rate",
+      "Comm. / Ref. Comm. (Rs.)",
+      "Policy Expiry Date",
+      "Bank Fin.",
+      "GST Exempt/ Non-Exempt"
+    ],
+    "min_matches": 8,
+    "output_mapping": {
+      "Policy No.": "Policy No",
+      "Pol.Type": "Policy details (New/Renewal)",
+      "Insured Name": "Insured Name",
+      "Prod. Code Description": "Product Name",
+      "Policy Expiry Date": "Risk End Date",
+      "Premium / Ref. Premium (Rs.)": "Basic/OD Premium",
+      "Comm. / Ref. Comm. (Rs.)": "Basic/ OD Brokerage Amount"
+    }
+  }
+}

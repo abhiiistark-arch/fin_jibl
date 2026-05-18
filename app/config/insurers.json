@@ -15,12 +15,30 @@
         "FROM"
       ],
       "header_aliases": {
-        "Endoresement": ["Endorsement", "Endorsement No", "POLICY_ENDORSEMENT_ISSUE_DATE"],
-        "Master Holder Name": ["Insured Name"],
-        "POLICY_ISSUE_DATE": ["Policy Issue Date", "Policy Issue date"],
-        "POLICY_START_DATE": ["Policy Start Date", "Risk Start Date"],
-        "POLICY_END_DATE": ["Policy End Date", "Risk End Date"],
-        "FROM": ["State", "From"]
+        "Endoresement": [
+          "Endorsement",
+          "Endorsement No",
+          "POLICY_ENDORSEMENT_ISSUE_DATE"
+        ],
+        "Master Holder Name": [
+          "Insured Name"
+        ],
+        "POLICY_ISSUE_DATE": [
+          "Policy Issue Date",
+          "Policy Issue date"
+        ],
+        "POLICY_START_DATE": [
+          "Policy Start Date",
+          "Risk Start Date"
+        ],
+        "POLICY_END_DATE": [
+          "Policy End Date",
+          "Risk End Date"
+        ],
+        "FROM": [
+          "State",
+          "From"
+        ]
       },
       "output_mapping": {
         "Policy No": "Policy Number",
@@ -60,11 +78,29 @@
         "Niva State"
       ],
       "header_aliases": {
-        "Policy/Proposal#": ["Policy Proposal", "Policy No", "Policy Number"],
-        "Contract Eff Date": ["Risk Start Date", "Policy Start Date"],
-        "Contract Term Date": ["Risk End Date", "Policy End Date"],
-        "Commission Amount": ["Commission Amt", "Comm Amount", "Commission Amount "],
-        "Niva State": ["State", "Customer State", "Max Bupa State"]
+        "Policy/Proposal#": [
+          "Policy Proposal",
+          "Policy No",
+          "Policy Number"
+        ],
+        "Contract Eff Date": [
+          "Risk Start Date",
+          "Policy Start Date"
+        ],
+        "Contract Term Date": [
+          "Risk End Date",
+          "Policy End Date"
+        ],
+        "Commission Amount": [
+          "Commission Amt",
+          "Comm Amount",
+          "Commission Amount "
+        ],
+        "Niva State": [
+          "State",
+          "Customer State",
+          "Max Bupa State"
+        ]
       },
       "output_mapping": {
         "Policy No": "Policy/Proposal#",
@@ -100,12 +136,31 @@
         "State"
       ],
       "header_aliases": {
-        "Policy No": ["Policy Number", "PolicyNo"],
-        "Client Name": ["Insured Name", "Customer Name"],
-        "Original Issue Date": ["Policy Issue Date", "Original Issue Dt"],
-        "RISK_COMMENCEMENT_DATE": ["Risk Commencement Date", "Risk Start Date"],
-        "ORIGAMT": ["Orig Amt", "Original Amount", "Commission Amount"],
-        "State": ["Branch State", "Location State"]
+        "Policy No": [
+          "Policy Number",
+          "PolicyNo"
+        ],
+        "Client Name": [
+          "Insured Name",
+          "Customer Name"
+        ],
+        "Original Issue Date": [
+          "Policy Issue Date",
+          "Original Issue Dt"
+        ],
+        "RISK_COMMENCEMENT_DATE": [
+          "Risk Commencement Date",
+          "Risk Start Date"
+        ],
+        "ORIGAMT": [
+          "Orig Amt",
+          "Original Amount",
+          "Commission Amount"
+        ],
+        "State": [
+          "Branch State",
+          "Location State"
+        ]
       },
       "output_mapping": {
         "Policy No": "Policy No",
@@ -141,13 +196,32 @@
         "Incentive Amount"
       ],
       "header_aliases": {
-        "Policy Number": ["Policy No", "PolicyNumber"],
-        "Issue Date": ["Policy Issue date", "Issue Dt"],
-        "Effective Date": ["Risk Start Date", "Policy Start Date"],
-        "Expiry Date": ["Risk End Date", "Policy End Date"],
-        "OO Code": ["Product Code", "OOCode"],
-        "Commission": ["Commission Amount"],
-        "Incentive Amount": ["Incentive Amt"]
+        "Policy Number": [
+          "Policy No",
+          "PolicyNumber"
+        ],
+        "Issue Date": [
+          "Policy Issue date",
+          "Issue Dt"
+        ],
+        "Effective Date": [
+          "Risk Start Date",
+          "Policy Start Date"
+        ],
+        "Expiry Date": [
+          "Risk End Date",
+          "Policy End Date"
+        ],
+        "OO Code": [
+          "Product Code",
+          "OOCode"
+        ],
+        "Commission": [
+          "Commission Amount"
+        ],
+        "Incentive Amount": [
+          "Incentive Amt"
+        ]
       },
       "output_mapping": {
         "Policy No": "Policy Number",
@@ -187,17 +261,35 @@
         "STATE NAME"
       ],
       "header_aliases": {
-        "POLICY_NO": ["Policy No", "POLICY NO"],
-        "TCS BANCS PRODUCT_CODE": ["Product Code", "TCS BANCS PRODUCT CODE"],
-        "POLICY_APPROVAL_DATE": ["Policy Approval Date", "Policy Issue date"],
-        "POLICY_FROM_DATE": ["Risk Start Date", "Policy Start Date"],
-        "POLICY_TO_DATE": ["Risk End Date", "Policy End Date"],
+        "POLICY_NO": [
+          "Policy No",
+          "POLICY NO"
+        ],
+        "TCS BANCS PRODUCT_CODE": [
+          "Product Code",
+          "TCS BANCS PRODUCT CODE"
+        ],
+        "POLICY_APPROVAL_DATE": [
+          "Policy Approval Date",
+          "Policy Issue date"
+        ],
+        "POLICY_FROM_DATE": [
+          "Risk Start Date",
+          "Policy Start Date"
+        ],
+        "POLICY_TO_DATE": [
+          "Risk End Date",
+          "Policy End Date"
+        ],
         "BROKERAGE AS PER COST (=A - B - C)": [
           "BROKERAGE AS PER COST (A - B)",
           "BROKERAGE AS PER COST (=A - B)",
           "Brokerage As Per Cost"
         ],
-        "STATE NAME": ["State", "STATE_NAME"]
+        "STATE NAME": [
+          "State",
+          "STATE_NAME"
+        ]
       },
       "output_mapping": {
         "Policy No": "POLICY_NO",
@@ -240,14 +332,39 @@
         "BRANCH NAME"
       ],
       "header_aliases": {
-        "POLICY NO": ["Policy No", "Policy Number"],
-        "PROPOSAL DATE": ["Proposal Date", "Policy Issue date"],
-        "POLICY INCEPTION DATE": ["Risk Start Date", "Policy Start Date"],
-        "POLICY EXPIRY DATE": ["Risk End Date", "Policy End Date"],
-        "BASIC PREMIUM/OD PREMIUM": ["Basic Premium", "OD Premium"],
-        "OD / Basic commission": ["OD Basic commission", "OD Commission", "Basic Commission"],
-        "Motor TP commission": ["TP commission", "TP Brokerage Amount"],
-        "BRANCH NAME": ["State", "Branch"]
+        "POLICY NO": [
+          "Policy No",
+          "Policy Number"
+        ],
+        "PROPOSAL DATE": [
+          "Proposal Date",
+          "Policy Issue date"
+        ],
+        "POLICY INCEPTION DATE": [
+          "Risk Start Date",
+          "Policy Start Date"
+        ],
+        "POLICY EXPIRY DATE": [
+          "Risk End Date",
+          "Policy End Date"
+        ],
+        "BASIC PREMIUM/OD PREMIUM": [
+          "Basic Premium",
+          "OD Premium"
+        ],
+        "OD / Basic commission": [
+          "OD Basic commission",
+          "OD Commission",
+          "Basic Commission"
+        ],
+        "Motor TP commission": [
+          "TP commission",
+          "TP Brokerage Amount"
+        ],
+        "BRANCH NAME": [
+          "State",
+          "Branch"
+        ]
       },
       "output_mapping": {
         "Policy No": "POLICY NO",
@@ -294,10 +411,20 @@
           "Effective Start Date",
           "Risk Start Date"
         ],
-        "Premium": ["Premium Amount", "Basic/OD Premium"],
-        "Brokerage": ["Commission", "Basic/ OD Brokerage Amount"],
-        "Invoice Number": ["Invoice No"],
-        "Invoice Date": ["Invoice Dt"]
+        "Premium": [
+          "Premium Amount",
+          "Basic/OD Premium"
+        ],
+        "Brokerage": [
+          "Commission",
+          "Basic/ OD Brokerage Amount"
+        ],
+        "Invoice Number": [
+          "Invoice No"
+        ],
+        "Invoice Date": [
+          "Invoice Dt"
+        ]
       },
       "output_mapping": {
         "Invoice Number": "Invoice Number",
@@ -338,13 +465,35 @@
         "State of Branch"
       ],
       "header_aliases": {
-        "CUSTOMER_NAME": ["Customer Name", "Insured Name"],
-        "POLICY_DATE": ["Policy Date", "Policy Issue date"],
-        "INC_DATE": ["Inception Date", "Risk Start Date"],
-        "Risk End Date": ["RISK_END_DATE", "Policy Expiry Date", "Risk End Dt"],
-        "OD_PREM": ["OD Premium", "Basic/OD Premium"],
-        "TP/TRS_PREM": ["TP Premium", "TP TSR Premium"],
-        "State of Branch": ["State", "Branch State"]
+        "CUSTOMER_NAME": [
+          "Customer Name",
+          "Insured Name"
+        ],
+        "POLICY_DATE": [
+          "Policy Date",
+          "Policy Issue date"
+        ],
+        "INC_DATE": [
+          "Inception Date",
+          "Risk Start Date"
+        ],
+        "Risk End Date": [
+          "RISK_END_DATE",
+          "Policy Expiry Date",
+          "Risk End Dt"
+        ],
+        "OD_PREM": [
+          "OD Premium",
+          "Basic/OD Premium"
+        ],
+        "TP/TRS_PREM": [
+          "TP Premium",
+          "TP TSR Premium"
+        ],
+        "State of Branch": [
+          "State",
+          "Branch State"
+        ]
       },
       "output_mapping": {
         "Policy No": "Policy No",
@@ -387,14 +536,38 @@
         "To Location_ State(Servicing Branch )"
       ],
       "header_aliases": {
-        "POLICY_NO": ["Policy No", "POLICY NO"],
-        "ENDORSEMENT_NO": ["Endorsement No", "ENDORSEMENT NO"],
-        "INSURED_NAME": ["Insured Name", "Customer Name"],
-        "POLICY_ISSUE_DATE": ["Policy Issue Date", "Policy Issue date"],
-        "POLICY_START_DATE": ["Risk Start Date", "Policy Start Date"],
-        "POLICY_EXP_DATE": ["Risk End Date", "Policy Expiry Date"],
-        "COMMISSION_PREMIUM": ["Basic/OD Premium", "Commission Premium"],
-        "TOTAL_COMMISSION_AMOUNT": ["Total Commission Amount", "Commission Amount"],
+        "POLICY_NO": [
+          "Policy No",
+          "POLICY NO"
+        ],
+        "ENDORSEMENT_NO": [
+          "Endorsement No",
+          "ENDORSEMENT NO"
+        ],
+        "INSURED_NAME": [
+          "Insured Name",
+          "Customer Name"
+        ],
+        "POLICY_ISSUE_DATE": [
+          "Policy Issue Date",
+          "Policy Issue date"
+        ],
+        "POLICY_START_DATE": [
+          "Risk Start Date",
+          "Policy Start Date"
+        ],
+        "POLICY_EXP_DATE": [
+          "Risk End Date",
+          "Policy Expiry Date"
+        ],
+        "COMMISSION_PREMIUM": [
+          "Basic/OD Premium",
+          "Commission Premium"
+        ],
+        "TOTAL_COMMISSION_AMOUNT": [
+          "Total Commission Amount",
+          "Commission Amount"
+        ],
         "To Location_ State(Servicing Branch )": [
           "State",
           "To Location State(Servicing Branch)",
@@ -441,15 +614,43 @@
         "RS STATE"
       ],
       "header_aliases": {
-        "POLICY ID": ["Policy No", "POLICY_ID"],
-        "CLIENT NAME": ["Insured Name", "Customer Name"],
-        "POLICY ENTRY DATE": ["Policy Issue date", "Policy Entry Date"],
-        "PREMIUM EFFECTIVE DATE": ["Risk Start Date", "Premium Effective Date"],
-        "OD / BASE PREMIUM": ["OD Premium", "Base Premium", "Basic/OD Premium"],
-        "TP PREMIUM": ["TP Premium"],
-        "COMMISSION - OD / BASE": ["OD Commission", "Base Commission", "Basic/ OD Brokerage Amount"],
-        "COMMISSION - TP": ["TP Commission", "TP Brokerage Amount"],
-        "RS STATE": ["State", "RTO STATE"]
+        "POLICY ID": [
+          "Policy No",
+          "POLICY_ID"
+        ],
+        "CLIENT NAME": [
+          "Insured Name",
+          "Customer Name"
+        ],
+        "POLICY ENTRY DATE": [
+          "Policy Issue date",
+          "Policy Entry Date"
+        ],
+        "PREMIUM EFFECTIVE DATE": [
+          "Risk Start Date",
+          "Premium Effective Date"
+        ],
+        "OD / BASE PREMIUM": [
+          "OD Premium",
+          "Base Premium",
+          "Basic/OD Premium"
+        ],
+        "TP PREMIUM": [
+          "TP Premium"
+        ],
+        "COMMISSION - OD / BASE": [
+          "OD Commission",
+          "Base Commission",
+          "Basic/ OD Brokerage Amount"
+        ],
+        "COMMISSION - TP": [
+          "TP Commission",
+          "TP Brokerage Amount"
+        ],
+        "RS STATE": [
+          "State",
+          "RTO STATE"
+        ]
       },
       "output_mapping": {
         "Policy No": "POLICY ID",
@@ -490,16 +691,46 @@
         "TXT_BUSI_LOC_STATE"
       ],
       "header_aliases": {
-        "POLICY_NO": ["Policy No", "Policy Number"],
-        "INSURED_NAME": ["Insured Name", "Customer Name"],
-        "PRODUCT": ["Product Code", "Product"],
-        "POLICY_DATE": ["Policy Issue date", "Policy Date"],
-        "RSD": ["Risk Start Date", "Policy Start Date"],
-        "RED": ["Risk End Date", "Policy End Date"],
-        "OWN_DAMAGE_PREMIUM": ["OD Premium", "Basic/OD Premium"],
-        "THIRD_PARTY_PREMIUM": ["TP Premium", "Third Party Premium"],
-        "Total Payout": ["Total Brokerage", "Brokerage Amount"],
-        "TXT_BUSI_LOC_STATE": ["State", "Business Location State"]
+        "POLICY_NO": [
+          "Policy No",
+          "Policy Number"
+        ],
+        "INSURED_NAME": [
+          "Insured Name",
+          "Customer Name"
+        ],
+        "PRODUCT": [
+          "Product Code",
+          "Product"
+        ],
+        "POLICY_DATE": [
+          "Policy Issue date",
+          "Policy Date"
+        ],
+        "RSD": [
+          "Risk Start Date",
+          "Policy Start Date"
+        ],
+        "RED": [
+          "Risk End Date",
+          "Policy End Date"
+        ],
+        "OWN_DAMAGE_PREMIUM": [
+          "OD Premium",
+          "Basic/OD Premium"
+        ],
+        "THIRD_PARTY_PREMIUM": [
+          "TP Premium",
+          "Third Party Premium"
+        ],
+        "Total Payout": [
+          "Total Brokerage",
+          "Brokerage Amount"
+        ],
+        "TXT_BUSI_LOC_STATE": [
+          "State",
+          "Business Location State"
+        ]
       },
       "output_mapping": {
         "Policy No": "POLICY_NO",
@@ -540,14 +771,39 @@
         "BRANCH STATE"
       ],
       "header_aliases": {
-        "POLICY/ENDORSEMENT NO.": ["Policy No", "Policy Endorsement No", "POLICY ENDORSEMENT NO"],
-        "INSURED NAME": ["Insured Name", "Customer Name"],
-        "POLICY ISSUE DATE": ["Policy Issue date", "Policy Issue Date"],
-        "POLICY START DATE": ["Risk Start Date", "Policy Start Date"],
-        "POLICY END DATE": ["Risk End Date", "Policy End Date"],
-        "GWP": ["Basic/OD Premium", "Gross Written Premium"],
-        "FINAL COMM TO BE PAID": ["Final Commission To Be Paid", "Commission Amount"],
-        "BRANCH STATE": ["State", "Branch State"]
+        "POLICY/ENDORSEMENT NO.": [
+          "Policy No",
+          "Policy Endorsement No",
+          "POLICY ENDORSEMENT NO"
+        ],
+        "INSURED NAME": [
+          "Insured Name",
+          "Customer Name"
+        ],
+        "POLICY ISSUE DATE": [
+          "Policy Issue date",
+          "Policy Issue Date"
+        ],
+        "POLICY START DATE": [
+          "Risk Start Date",
+          "Policy Start Date"
+        ],
+        "POLICY END DATE": [
+          "Risk End Date",
+          "Policy End Date"
+        ],
+        "GWP": [
+          "Basic/OD Premium",
+          "Gross Written Premium"
+        ],
+        "FINAL COMM TO BE PAID": [
+          "Final Commission To Be Paid",
+          "Commission Amount"
+        ],
+        "BRANCH STATE": [
+          "State",
+          "Branch State"
+        ]
       },
       "output_mapping": {
         "Policy No": "POLICY/ENDORSEMENT NO.",
@@ -588,16 +844,46 @@
         "State"
       ],
       "header_aliases": {
-        "POLICY_NO": ["Policy No", "POLICY NO"],
-        "POLICY_ENDT_NO": ["Endorsement No", "POLICY_ENDORSEMENT_NO"],
-        "COMBINE_CLIENT_NAME": ["Insured Name", "Client Name"],
-        "LOB_CODE": ["Product Code", "LOB Code"],
-        "EFFDATE": ["Policy Issue date", "Effective Date"],
-        "POL_STR_DT": ["Risk Start Date", "Policy Start Date"],
-        "POL_END_DT": ["Risk End Date", "Policy End Date"],
-        "TOTAL_PREM": ["Basic/OD Premium", "Total Premium"],
-        "Total Com": ["Total Commission", "Basic/ OD Brokerage Amount"],
-        "State": ["ZSTATENAME", "RTA_STATE"]
+        "POLICY_NO": [
+          "Policy No",
+          "POLICY NO"
+        ],
+        "POLICY_ENDT_NO": [
+          "Endorsement No",
+          "POLICY_ENDORSEMENT_NO"
+        ],
+        "COMBINE_CLIENT_NAME": [
+          "Insured Name",
+          "Client Name"
+        ],
+        "LOB_CODE": [
+          "Product Code",
+          "LOB Code"
+        ],
+        "EFFDATE": [
+          "Policy Issue date",
+          "Effective Date"
+        ],
+        "POL_STR_DT": [
+          "Risk Start Date",
+          "Policy Start Date"
+        ],
+        "POL_END_DT": [
+          "Risk End Date",
+          "Policy End Date"
+        ],
+        "TOTAL_PREM": [
+          "Basic/OD Premium",
+          "Total Premium"
+        ],
+        "Total Com": [
+          "Total Commission",
+          "Basic/ OD Brokerage Amount"
+        ],
+        "State": [
+          "ZSTATENAME",
+          "RTA_STATE"
+        ]
       },
       "output_mapping": {
         "Policy No": "POLICY_NO",
@@ -638,14 +924,39 @@
         "state"
       ],
       "header_aliases": {
-        "policy_number": ["Policy No", "policy no"],
-        "insured_person": ["Insured Name", "insured person"],
-        "policy_issue_date": ["Policy Issue date", "policy issue date"],
-        "risk_inc_date": ["Risk Start Date", "risk start date"],
-        "risk_exp_date": ["Risk End Date", "risk end date"],
-        "net_premium": ["Basic/OD Premium", "Net Premium"],
-        "TOTAL_AMT": ["Total Amt", "Commission Amount", "Basic/ OD Brokerage Amount"],
-        "state": ["State", "state_name"]
+        "policy_number": [
+          "Policy No",
+          "policy no"
+        ],
+        "insured_person": [
+          "Insured Name",
+          "insured person"
+        ],
+        "policy_issue_date": [
+          "Policy Issue date",
+          "policy issue date"
+        ],
+        "risk_inc_date": [
+          "Risk Start Date",
+          "risk start date"
+        ],
+        "risk_exp_date": [
+          "Risk End Date",
+          "risk end date"
+        ],
+        "net_premium": [
+          "Basic/OD Premium",
+          "Net Premium"
+        ],
+        "TOTAL_AMT": [
+          "Total Amt",
+          "Commission Amount",
+          "Basic/ OD Brokerage Amount"
+        ],
+        "state": [
+          "State",
+          "state_name"
+        ]
       },
       "output_mapping": {
         "Policy No": "policy_number",
@@ -681,11 +992,27 @@
         "StateName"
       ],
       "header_aliases": {
-        "PolicyNumber": ["Policy No", "Policy Number"],
-        "InsuredName": ["Insured Name", "Customer Name"],
-        "PremiumAmountFinal": ["PremiumAmount", "Basic/OD Premium", "Premium Amount"],
-        "FinalIRDAComm": ["IRDA Commission", "Basic/ OD Brokerage Amount"],
-        "StateName": ["State", "State Name"]
+        "PolicyNumber": [
+          "Policy No",
+          "Policy Number"
+        ],
+        "InsuredName": [
+          "Insured Name",
+          "Customer Name"
+        ],
+        "PremiumAmountFinal": [
+          "PremiumAmount",
+          "Basic/OD Premium",
+          "Premium Amount"
+        ],
+        "FinalIRDAComm": [
+          "IRDA Commission",
+          "Basic/ OD Brokerage Amount"
+        ],
+        "StateName": [
+          "State",
+          "State Name"
+        ]
       },
       "output_mapping": {
         "Policy No": "PolicyNumber",
@@ -718,22 +1045,43 @@
         "TOTAL COMMISSION"
       ],
       "header_aliases": {
-        "POLICY_REFERENCE": ["Policy No", "Policy Reference"],
-        "CUSTOMER NAME": ["Insured Name", "Customer Name"],
-        "PRODUCT": ["Product Code", "Product"],
-        "POLICY DATE": ["Policy Issue date", "Policy Date"],
-        "RID DATE": ["Risk Start Date", "RI START DATE"],
-        "NET PREMIUM": ["Basic/OD Premium", "Net Premium"],
-        "TOTAL COMMISSION": ["Basic/ OD Brokerage Amount", "Total Commission"]
+        "POLICY_REFERENCE": [
+          "Policy No",
+          "Policy Reference"
+        ],
+        "CUSTOMER NAME": [
+          "Insured Name",
+          "Customer Name"
+        ],
+        "PRODUCT": [
+          "Product Code",
+          "Product"
+        ],
+        "POLICY DATE": [
+          "Policy Issue date",
+          "Policy Date"
+        ],
+        "RID DATE": [
+          "Risk Start Date",
+          "RI START DATE"
+        ],
+        "NET PREMIUM": [
+          "Basic/OD Premium",
+          "Net Premium"
+        ],
+        "TOTAL COMMISSION": [
+          "Basic/ OD Brokerage Amount",
+          "Total Commission"
+        ]
       },
       "output_mapping": {
-        "Policy No": "POLICY_REFERENCE",
-        "Insured Name": "CUSTOMER NAME",
-        "Product Code": "PRODUCT",
-        "Policy Issue date": "POLICY DATE",
-        "Risk Start Date": "RID DATE",
+        "Basic/ OD Brokerage Amount": "TOTAL COMMISSION",
         "Basic/OD Premium": "NET PREMIUM",
-        "Basic/ OD Brokerage Amount": "TOTAL COMMISSION"
+        "Insured Name": "CUSTOMER NAME",
+        "Policy Issue date": "POLICY DATE",
+        "Policy No": "POLICY_REFERENCE",
+        "Product Code": "PRODUCT",
+        "Risk Start Date": "RID DATE"
       },
       "fixed_values": {
         "Insurer Name": "Bajaj"
@@ -746,7 +1094,412 @@
         "enable_fuzzy_matching": true,
         "fuzzy_match_threshold": 88
       }
+    },
+    "care_health": {
+      "insurer_name": "Care Health",
+      "required_headers": [
+        "Policy No",
+        "Customer Name",
+        "Commission",
+        "State",
+        "Total Premium"
+      ],
+      "header_aliases": {
+        "Policy No": [
+          "Policy Number"
+        ],
+        "Customer Name": [
+          "Insured Name"
+        ],
+        "Commission": [
+          "Basic/OD Brokerage Amount",
+          "Basic/ OD Brokerage Amount"
+        ],
+        "Total Premium": [
+          "Premium"
+        ],
+        "Basic/OD Brokerage Amount": [
+          "Commission"
+        ],
+        "Risk Start Date": [
+          "Effective Date/Policy Start date",
+          "Effective Date"
+        ],
+        "Risk End Date": [
+          "End date"
+        ],
+        "Basic/OD Premium": [
+          "Premium"
+        ]
+      },
+      "output_mapping": {
+        "Month": "Month",
+        "Quarter": "Quarter",
+        "Invoice Date": "Invoice Date",
+        "Invoice Number": "Invoice Number",
+        "Insurer Name": "Insurer Name",
+        "Policy No": "Policy No",
+        "Endorsement No": "Endorsement No",
+        "Policy details (New/Renewal)": "Policy details",
+        "Insured Name": "Customer Name",
+        "Product Code": "Product Code",
+        "Product Name": "Product Name",
+        "Policy Issue date": "Policy Issue date",
+        "Risk Start Date": "Risk Start Date",
+        "Risk End Date": "Risk End Date",
+        "Product Type": "Product Type",
+        "Basic/OD Premium": "Basic/OD Premium",
+        "TP Premium": "TP Premium",
+        "Total Premium": "Total Premium",
+        "Basic/OD Rate (%)": "Basic/OD Rate (%)",
+        "Basic/ OD Brokerage Amount": "Basic/OD Brokerage Amount",
+        "TP Brokerage (%)": "TP Brokerage (%)",
+        "TP Brokerage Amount": "TP Brokerage Amount",
+        "Total Brokerage": "Total Brokerage",
+        "State": "State",
+        "Group/ Non Group": "Group/ Non Group"
+      },
+      "fixed_values": {
+        "Insurer Name": "Care Health"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 90
+      }
+    },
+    "shriram_life": {
+      "insurer_name": "Shriram Life",
+      "required_headers": [
+        "Policy ID",
+        "Life Assured Name",
+        "Premium Installment",
+        "Plan Name"
+      ],
+      "header_aliases": {
+        "Policy ID": [
+          "Policy No"
+        ],
+        "Life Assured Name": [
+          "Customer Name",
+          "Insured Name"
+        ],
+        "Premium Installment": [
+          "Premium",
+          "Premium Amount"
+        ],
+        "Plan Name": [
+          "Plan Description",
+          "Product Name"
+        ],
+        "Policy No": [
+          "Policy ID"
+        ],
+        "Customer Name": [
+          "Life Assured Name",
+          "Insured Name"
+        ],
+        "Risk Start Date": [
+          "Effective Date/Policy Start date",
+          "Risk Cover From"
+        ],
+        "Risk End Date": [
+          "End date"
+        ],
+        "Policy details (New/Renewal)": [
+          "Business Type"
+        ],
+        "Product Type": [
+          "Type",
+          "Premium Type",
+          "Mode"
+        ],
+        "Basic/OD Premium": [
+          "Premium Installment",
+          "Premium"
+        ],
+        "Total Premium": [
+          "Total Premium"
+        ],
+        "Total Brokerage": [
+          "Commission"
+        ],
+        "Basic/ OD Brokerage Amount": [
+          "Commission",
+          "Net Amount"
+        ],
+        "State": [
+          "State",
+          "Policy Loc Name",
+          "Policy Branch"
+        ],
+        "Product Name": [
+          "Plan Name"
+        ],
+        "Report Date": [
+          "Receipt Date",
+          "Agent Comm Tran Date"
+        ]
+      },
+      "output_mapping": {
+        "Invoice Date": "Report Date",
+        "Insurer Name": "Insurer Name",
+        "Policy No": "Policy No",
+        "Endorsement No": "Endorsement No",
+        "Policy details (New/Renewal)": "Business Type",
+        "Insured Name": "Customer Name",
+        "Product Name": "Plan Name",
+        "Risk Start Date": "Effective Date/Policy Start date",
+        "Risk End Date": "End date",
+        "Product Type": "Type",
+        "Basic/OD Premium": "Premium Installment",
+        "Total Premium": "Total Premium",
+        "Basic/ OD Brokerage Amount": "Commission",
+        "Total Brokerage": "Commission",
+        "State": "State"
+      },
+      "fixed_values": {
+        "Insurer Name": "Shriram Life"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 35,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 90
+      }
+    },
+    "tata_aig": {
+      "insurer_name": "Tata AIG",
+      "required_headers": [
+        "Policy_No",
+        "Customer_name",
+        "Total_Premium",
+        "Business_Place"
+      ],
+      "header_aliases": {
+        "Policy_No": [
+          "Policy No",
+          "Policy Number"
+        ],
+        "Customer_name": [
+          "Customer Name",
+          "Insured Name"
+        ],
+        "Total_Premium": [
+          "Total Premium"
+        ],
+        "Business_Place": [
+          "Business Place",
+          "State",
+          "Business_Place"
+        ],
+        "Total_commission": [
+          "Total Brokerage",
+          "Total Commission"
+        ],
+        "Product_name": [
+          "Product name"
+        ],
+        "Product Name": [
+          "Package_name",
+          "Package Name"
+        ],
+        "Endorsement No": [
+          "Endorsement_No",
+          "EndorsementNo"
+        ]
+      },
+      "output_mapping": {
+        "Policy No": "Policy_No",
+        "Endorsement No": "Endorsement No",
+        "Insured Name": "Customer_name",
+        "Product Code": "Product_name",
+        "Product Name": "Product Name",
+        "Policy Issue date": "Policy_issue_date",
+        "Risk Start Date": "Policy_start_date",
+        "Risk End Date": "Policy_end_date",
+        "Basic/OD Premium": "OD_Premium",
+        "TP Premium": "TP_Terrorism_premium",
+        "Total Premium": "Total_Premium",
+        "Basic/ OD Brokerage Amount": "OD_Commission",
+        "TP Brokerage Amount": "TP_Terrorism_commission",
+        "Total Brokerage": "Total_commission",
+        "State": "Business_Place"
+      },
+      "fixed_values": {
+        "Insurer Name": "Tata AIG"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 90
+      }
+    },
+    "icici_lombard": {
+      "insurer_name": "ICICI Lombard",
+      "required_headers": [
+        "POL_NUM_TXT",
+        "INSURED_CUSTOMER_NAME",
+        "PREMIUM_FOR_PAYOUTS",
+        "ACTUAL_COMMISSION"
+      ],
+      "header_aliases": {
+        "POL_NUM_TXT": [
+          "Policy No",
+          "POLICY_NUMBER",
+          "Policy Number",
+          "OFFLINE_POL_NUM_TXT",
+          "BANCS_POL_NUM"
+        ],
+        "INSURED_CUSTOMER_NAME": [
+          "Insured Name",
+          "Customer Name"
+        ],
+        "PREMIUM_FOR_PAYOUTS": [
+          "Basic/OD Premium",
+          "APPLICABLE_PREMIUM_AMOUNT"
+        ],
+        "ACTUAL_COMMISSION": [
+          "Basic/ OD Brokerage Amount",
+          "Commission"
+        ],
+        "POLICY_START_DATE": [
+          "Risk Start Date",
+          "Policy Start Date"
+        ],
+        "POLICY_END_DATE": [
+          "Risk End Date",
+          "Policy End Date"
+        ],
+        "BRANCH_STATE": [
+          "State",
+          "Branch State"
+        ],
+        "PRODUCT_CODE": [
+          "Product Code"
+        ],
+        "PRODUCT_NAME": [
+          "Product Name"
+        ]
+      },
+      "output_mapping": {
+        "Policy No": "POL_NUM_TXT",
+        "Insured Name": "INSURED_CUSTOMER_NAME",
+        "Product Code": "PRODUCT_CODE",
+        "Product Name": "PRODUCT_NAME",
+        "Risk Start Date": "POLICY_START_DATE",
+        "Risk End Date": "POLICY_END_DATE",
+        "Basic/OD Premium": "PREMIUM_FOR_PAYOUTS",
+        "Basic/ OD Brokerage Amount": "ACTUAL_COMMISSION",
+        "State": "BRANCH_STATE"
+      },
+      "fixed_values": {
+        "Insurer Name": "ICICI Lombard"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 90
+      }
+    },
+    "acko": {
+      "insurer_name": "Acko",
+      "required_headers": [
+        "Policy_number",
+        "Insured_name",
+        "Product",
+        "Transaction_issue_date",
+        "Transaction_start_date",
+        "Transaction_end_date",
+        "Sum of GWP_OD",
+        "Sum of GWP_TP",
+        "Sum of Commission_OD",
+        "Sum of Commission_TP"
+      ],
+      "header_aliases": {
+        "Policy_number": [
+          "Policy No",
+          "Policy Number",
+          "Policy number"
+        ],
+        "Insured_name": [
+          "Insured Name",
+          "Customer Name"
+        ],
+        "Product": [
+          "Product Name",
+          "Product name"
+        ],
+        "Transaction_issue_date": [
+          "Policy Issue date",
+          "Policy Issue Date",
+          "Transaction Issue Date"
+        ],
+        "Transaction_start_date": [
+          "Risk Start Date",
+          "Policy Start Date",
+          "Transaction Start Date"
+        ],
+        "Transaction_end_date": [
+          "Risk End Date",
+          "Policy End Date",
+          "Transaction End Date"
+        ],
+        "Sum of GWP_OD": [
+          "GWP OD",
+          "Basic/OD Premium",
+          "Sum of GWP OD"
+        ],
+        "Sum of GWP_TP": [
+          "GWP TP",
+          "TP Premium",
+          "Sum of GWP TP"
+        ],
+        "Sum of Commission_OD": [
+          "Commission OD",
+          "Basic/ OD Brokerage Amount",
+          "Sum of Commission OD"
+        ],
+        "Sum of Commission_TP": [
+          "Commission TP",
+          "TP Brokerage Amount",
+          "Sum of Commission TP"
+        ]
+      },
+      "output_mapping": {
+        "Policy No": "Policy_number",
+        "Insured Name": "Insured_name",
+        "Product Name": "Product",
+        "Policy Issue date": "Transaction_issue_date",
+        "Risk Start Date": "Transaction_start_date",
+        "Risk End Date": "Transaction_end_date",
+        "Basic/OD Premium": "Sum of GWP_OD",
+        "TP Premium": "Sum of GWP_TP",
+        "Basic/ OD Brokerage Amount": "Sum of Commission_OD",
+        "TP Brokerage Amount": "Sum of Commission_TP"
+      },
+      "fixed_values": {
+        "Insurer Name": "Acko"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
     }
   }
 }
-
