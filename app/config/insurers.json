@@ -1500,6 +1500,64 @@
         "enable_fuzzy_matching": true,
         "fuzzy_match_threshold": 88
       }
+    },
+    "united_india": {
+      "insurer_name": "United india",
+      "required_headers": [
+        "Policy Number",
+        "Customer Name",
+        "From Date",
+        "To Date",
+        "Eligible Premium",
+        "Total Commision"
+      ],
+      "header_aliases": {
+        "Policy Number": [
+          "Policy No",
+          "PolicyNumber"
+        ],
+        "Customer Name": [
+          "Insured Name",
+          "Customer Id"
+        ],
+        "From Date": [
+          "Policy Issue date",
+          "Policy Issue Date",
+          "Proposal Date"
+        ],
+        "To Date": [
+          "Risk Start Date",
+          "Risk End Date"
+        ],
+        "Eligible Premium": [
+          "Basic/OD Premium",
+          "Eligible Premium Amount"
+        ],
+        "Total Commision": [
+          "Total Commission",
+          "Basic/ OD Brokerage Amount",
+          "Commission"
+        ]
+      },
+      "output_mapping": {
+        "Policy No": "Policy Number",
+        "Insured Name": "Customer Name",
+        "Policy Issue date": "From Date",
+        "Risk Start Date": "To Date",
+        "Basic/OD Premium": "Eligible Premium",
+        "Basic/ OD Brokerage Amount": "Total Commision"
+      },
+      "fixed_values": {
+        "Insurer Name": "United india"
+      },
+      "preprocess": {},
+      "scan": {
+        "max_header_scan_rows": 30,
+        "max_blank_rows_inside_table": 3,
+        "include_hidden_sheets": false,
+        "enable_fuzzy_matching": true,
+        "fuzzy_match_threshold": 88
+      }
     }
   }
 }
